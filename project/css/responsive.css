@@ -1,0 +1,106 @@
+/* ==========================================================================
+   MINEGOV 360 - Responsive Layouts & Breakpoints
+   ========================================================================== */
+
+/* Large Desktop Displays (>= 1440px) */
+@media (min-width: 1440px) {
+  .dashboard-grid-main {
+    grid-template-columns: 1fr 420px;
+  }
+}
+
+/* Medium Desktop & Standard Laptops (<= 1200px) */
+@media (max-width: 1200px) {
+  .dashboard-grid-main {
+    grid-template-columns: 1fr;
+  }
+  
+  .dashboard-map-panel {
+    height: 420px;
+  }
+
+  .ai-priority-panel {
+    height: 380px;
+  }
+
+  .dashboard-grid-secondary {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard-grid-tertiary {
+    grid-template-columns: 1fr;
+  }
+
+  .gis-layout-wrapper {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+
+  .gis-map-viewport {
+    height: 480px;
+  }
+}
+
+/* Tablet Displays (<= 992px) */
+@media (max-width: 992px) {
+  .app-sidebar {
+    position: fixed;
+    left: -260px;
+    top: 0;
+    bottom: 0;
+    box-shadow: var(--shadow-lg);
+  }
+
+  .app-sidebar.sidebar-open {
+    left: 0;
+  }
+
+  .topbar-left-section .org-text-group {
+    display: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .compliance-category-meters {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile Displays (<= 640px) */
+@media (max-width: 640px) {
+  .top-navbar {
+    padding: 0 12px;
+  }
+
+  .view-content-wrapper {
+    padding: 14px 12px 30px 12px;
+  }
+
+  .date-time-ticker {
+    display: none;
+  }
+
+  .kpi-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .compliance-category-meters {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .search-input-wrapper {
+    width: 100%;
+  }
+
+  .modal-dialog {
+    max-width: 100%;
+    margin: 10px;
+  }
+
+  .drawer-panel {
+    width: 100vw;
+    right: -100vw;
+  }
+}

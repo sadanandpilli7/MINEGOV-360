@@ -1,0 +1,229 @@
+/* ==========================================================================
+   MINEGOV 360 - Rugged Field Inspection Mobile Interface Simulator
+   Optimized for High-Contrast Industrial Field Tablets & Handhelds
+   ========================================================================== */
+
+.mobile-simulator-frame {
+  max-width: 480px;
+  width: 100%;
+  background: #090e1a;
+  border: 2px solid #22345a;
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 0 8px #131b2e;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* Rugged Top Status Notch */
+.mobile-notch-bar {
+  background: #060913;
+  padding: 8px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--border-subtle);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.mobile-notch-brand {
+  font-weight: 700;
+  color: var(--primary-light);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.gps-live-badge {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--status-compliant);
+  font-weight: 600;
+  font-size: 10px;
+  background: rgba(16, 185, 129, 0.1);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+}
+
+.gps-pulse {
+  width: 6px;
+  height: 6px;
+  background: var(--status-compliant);
+  border-radius: 50%;
+  animation: pulse-ring 1.5s infinite;
+}
+
+/* Mobile App Screen Content */
+.mobile-app-body {
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: #090e1a;
+  max-height: 620px;
+  overflow-y: auto;
+}
+
+.inspection-telemetry-box {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-medium);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.telemetry-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.telemetry-label {
+  color: var(--text-dim);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 9px;
+  letter-spacing: 0.05em;
+}
+
+.telemetry-val {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+/* Severity Button Selector */
+.severity-selector-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+}
+
+.severity-opt-btn {
+  padding: 8px 4px;
+  text-align: center;
+  border-radius: var(--radius-sm);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.severity-opt-btn.active.sev-low {
+  background: var(--status-compliant-bg);
+  color: var(--status-compliant);
+  border-color: var(--status-compliant-border);
+}
+
+.severity-opt-btn.active.sev-med {
+  background: var(--status-attention-bg);
+  color: var(--status-attention);
+  border-color: var(--status-attention-border);
+}
+
+.severity-opt-btn.active.sev-high {
+  background: var(--status-high-risk-bg);
+  color: var(--status-high-risk);
+  border-color: var(--status-high-risk-border);
+}
+
+.severity-opt-btn.active.sev-crit {
+  background: var(--status-critical-bg);
+  color: var(--status-critical);
+  border-color: var(--status-critical-border);
+}
+
+/* Simulated Camera Viewfinder */
+.camera-viewfinder-box {
+  height: 140px;
+  background: #050810;
+  border: 1px dashed var(--border-medium);
+  border-radius: var(--radius-md);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.camera-viewfinder-box:hover {
+  border-color: var(--primary);
+}
+
+.camera-icon-wrap {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-surface-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--primary-light);
+}
+
+.camera-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.camera-hud-crosshairs {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  pointer-events: none;
+}
+
+.camera-hud-crosshairs::before,
+.camera-hud-crosshairs::after {
+  content: '';
+  position: absolute;
+  background: var(--primary);
+}
+
+.camera-hud-crosshairs::before {
+  top: 50%;
+  left: -6px;
+  right: -6px;
+  height: 1px;
+  transform: translateY(-50%);
+}
+
+.camera-hud-crosshairs::after {
+  left: 50%;
+  top: -6px;
+  bottom: -6px;
+  width: 1px;
+  transform: translateX(-50%);
+}
+
+.photo-geo-tag-overlay {
+  position: absolute;
+  bottom: 6px;
+  left: 6px;
+  background: rgba(0, 0, 0, 0.75);
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: #38bdf8;
+  padding: 2px 6px;
+  border-radius: 2px;
+  pointer-events: none;
+}

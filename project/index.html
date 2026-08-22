@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MINEGOV 360 — AI-Based Smart Governance & Compliance Monitoring Platform</title>
+
+  <!-- External CDNs for High-Performance Mapping and Charts -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Core Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/map.css">
+  <link rel="stylesheet" href="css/mobile-inspection.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       STARTUP BOOTLOADER SPLASH SEQUENCE
+       ========================================================================== -->
+  <div id="boot-splash-screen">
+    <div class="boot-logo-box">
+      <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" stroke="#0ea5e9" stroke-width="3" fill="#0f172a" />
+        <polygon points="50,18 80,33 80,67 50,82 20,67 20,33" stroke="#38bdf8" stroke-width="1.5" fill="none" opacity="0.6"/>
+        <path d="M50 32 L34 50 L46 64 L66 38" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        <circle cx="50" cy="5" r="3" fill="#0ea5e9"/>
+        <circle cx="90" cy="25" r="3" fill="#0ea5e9"/>
+        <circle cx="90" cy="75" r="3" fill="#0ea5e9"/>
+        <circle cx="50" cy="95" r="3" fill="#0ea5e9"/>
+        <circle cx="10" cy="75" r="3" fill="#0ea5e9"/>
+        <circle cx="10" cy="25" r="3" fill="#0ea5e9"/>
+      </svg>
+    </div>
+    <div class="boot-brand-title">MINEGOV 360</div>
+    <div class="boot-brand-sub">AI-Based Smart Governance & Compliance Platform</div>
+
+    <div class="boot-terminal-box">
+      <div class="boot-log-line" id="bline-1">&bull; Initializing Governance Intelligence Engine...</div>
+      <div class="boot-log-line" id="bline-2">&bull; Connecting National Coal Mine Network (42 Nodes)...</div>
+      <div class="boot-log-line" id="bline-3">&bull; Loading Statutory DGMS & MoEFCC Compliance Matrix...</div>
+      <div class="boot-log-line" id="bline-4">&bull; Calibrating AI Risk Diagnostics & Anomaly Models...</div>
+      <div class="boot-log-line" id="bline-5">&bull; GIS Spatial Services & Telemetry Online...</div>
+      <div class="boot-log-line" id="bline-6" style="color: #10b981; font-weight: 700;">&bull; SYSTEM READY &bull; SECURE SESSION INITIALIZED</div>
+    </div>
+
+    <div class="boot-progress-bar-container">
+      <div class="boot-progress-bar-fill" id="boot-progress-fill"></div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MAIN APPLICATION LAYOUT
+       ========================================================================== -->
+  <div id="app-root">
+    <div class="app-layout">
+      
+      <!-- LEFT PERSISTENT SIDEBAR -->
+      <aside class="app-sidebar" id="app-sidebar">
+        <!-- Sidebar Brand Header -->
+        <div class="sidebar-header">
+          <div class="brand-logo-icon">
+            <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <polygon points="50,5 90,25 90,75 50,95 10,75 10,25" stroke="#0ea5e9" stroke-width="4" fill="#0f172a" />
+              <path d="M50 32 L34 50 L46 64 L66 38" stroke="#10b981" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div class="brand-info">
+            <div class="brand-title">MINEGOV 360</div>
+            <div class="brand-tagline">SMART GOVERNANCE OS</div>
+          </div>
+        </div>
+
+        <!-- Sidebar Navigation List -->
+        <nav class="sidebar-nav-container">
+          <div class="nav-section-heading">OPERATIONS COMMAND</div>
+          <a href="#" class="nav-item active" data-view="dashboard">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"/></svg>
+            <span data-i18n="commandCenter">Command Center</span>
+          </a>
+          <a href="#" class="nav-item" data-view="mines">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <span data-i18n="mineNetwork">Mine Network</span>
+          </a>
+          <a href="#" class="nav-item" data-view="gis-intel">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+            <span data-i18n="gisIntel">GIS Intelligence</span>
+          </a>
+
+          <div class="nav-section-heading">STATUTORY COMPLIANCE</div>
+          <a href="#" class="nav-item" data-view="compliance">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+            <span data-i18n="compliance">Compliance Matrix</span>
+          </a>
+          <a href="#" class="nav-item" data-view="inspections">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span data-i18n="inspections">Inspections</span>
+          </a>
+          <a href="#" class="nav-item" data-view="corrective">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+            <span data-i18n="correctiveActions">Corrective Actions</span>
+          </a>
+          <a href="#" class="nav-item" data-view="contractors">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <span data-i18n="contractors">Contractor Governance</span>
+          </a>
+
+          <div class="nav-section-heading">AI & RISK ENGINE</div>
+          <a href="#" class="nav-item" data-view="ai-insights">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span data-i18n="aiInsights">AI Governance Intelligence</span>
+            <span class="nav-badge-ai">XAI</span>
+          </a>
+          <a href="#" class="nav-item" data-view="alerts">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+            <span data-i18n="alertsEscalation">Alerts & Escalation</span>
+            <span class="nav-badge-alert" id="nav-alert-counter">3</span>
+          </a>
+          <a href="#" class="nav-item" data-view="ocr">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span data-i18n="docOcr">Document OCR / Intel</span>
+          </a>
+
+          <div class="nav-section-heading">GOVERNANCE & AUDIT</div>
+          <a href="#" class="nav-item" data-view="reports">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+            <span data-i18n="reports">Reports Center</span>
+          </a>
+          <a href="#" class="nav-item" data-view="audit">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>
+            <span data-i18n="auditTrail">Digital Audit Trail</span>
+          </a>
+          <a href="#" class="nav-item" data-view="settings">
+            <svg class="nav-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <span data-i18n="settings">Settings</span>
+          </a>
+        </nav>
+
+        <!-- Sidebar Footer & Demo Tour Launcher -->
+        <div class="sidebar-footer">
+          <button class="btn-launch-demo-tour" onclick="window.demoTour.startTour()">
+            <span>⚡</span>
+            <span>Interactive Demo Tour (12 Steps)</span>
+          </button>
+          <div class="sidebar-session-info">
+            <span class="session-label">Active Node Session</span>
+            <span class="session-user" id="current-user-name">Corporate Management</span>
+            <span class="session-id-tag" id="current-user-role-label">HQ-CORP-EXEC</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- MAIN VIEWPORT CONTAINER -->
+      <main class="main-viewport-container">
+        
+        <!-- TOP NAVIGATION BAR -->
+        <header class="top-navbar">
+          <!-- Left Section: Org & Mine Filter -->
+          <div class="topbar-left-section">
+            <div class="org-badge">
+              <svg class="emblem-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+              </svg>
+              <div class="org-text-group">
+                <span class="org-label">National Portal</span>
+                <span class="org-name">Coal Mining Operations</span>
+              </div>
+            </div>
+
+            <!-- Mine Filter Dropdown -->
+            <div class="mine-filter-wrapper">
+              <label for="topbar-mine-filter">Mine:</label>
+              <select id="topbar-mine-filter" class="mine-select"></select>
+            </div>
+          </div>
+
+          <!-- Right Section: Status, Role Switcher, Language & User -->
+          <div class="topbar-right-section">
+            <!-- System Status Indicator -->
+            <div class="system-status-indicator">
+              <div class="status-dot-pulse"></div>
+              <span>Platform Operational</span>
+            </div>
+
+            <!-- Demo Simulation Mode Badge -->
+            <div class="demo-mode-pill">
+              <span>●</span>
+              <span>Simulation Mode</span>
+            </div>
+
+            <!-- Live Clock & Date -->
+            <div class="date-time-ticker">
+              <span class="live-time" id="live-time-display">--:--:-- IST</span>
+              <span id="live-date-display">-- --- ----</span>
+            </div>
+
+            <!-- Role Selector (RBAC) -->
+            <div class="role-picker-wrapper">
+              <svg class="role-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+              </svg>
+              <select id="topbar-role-select" class="role-select">
+                <option value="CORPORATE_MGMT">Role: Corporate Mgmt</option>
+                <option value="MINE_OFFICIAL">Role: Mine Official</option>
+                <option value="FIELD_INSPECTOR">Role: Field Inspector</option>
+                <option value="REGULATORY_AUTH">Role: Regulatory Authority</option>
+              </select>
+            </div>
+
+            <!-- Language Selector -->
+            <select id="topbar-lang-select" class="lang-select">
+              <option value="en">English (EN)</option>
+              <option value="hi">हिंदी (HI)</option>
+              <option value="kn">ಕನ್ನಡ (KN)</option>
+            </select>
+
+            <!-- Notifications Action Button -->
+            <button class="topbar-btn" onclick="window.app.navigate('alerts')" title="View Critical Alerts">
+              <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9"/></svg>
+              <span class="btn-badge-counter">3</span>
+            </button>
+          </div>
+        </header>
+
+        <!-- VIEW CONTENT WRAPPER -->
+        <div class="view-content-wrapper">
+
+          <!-- ==================================================================
+               VIEW 1: COMMAND CENTER (MAIN DASHBOARD)
+               ================================================================== -->
+          <section id="view-dashboard" class="app-view-container">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">
+                  <span>National Mine Governance Command Center</span>
+                </h1>
+                <div class="page-subtitle">
+                  Real-time statutory compliance, safety diagnostics, and spatial intelligence across 42 coal mines
+                </div>
+              </div>
+              <div class="page-actions-group">
+                <button class="btn btn-secondary btn-sm" onclick="window.inspectionsController.openMobileSimulator()">
+                  📱 Launch Mobile Inspector
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="window.app.navigate('reports')">
+                  📄 Export Executive Report
+                </button>
+              </div>
+            </div>
+
+            <!-- KPI Cards Grid -->
+            <div class="kpi-grid" id="dashboard-kpi-grid"></div>
+
+            <!-- Main Dashboard Split Grid (Interactive GIS Map + AI Priority Alerts) -->
+            <div class="dashboard-grid-main">
+              <!-- GIS Map Panel -->
+              <div class="dashboard-map-panel">
+                <div class="dashboard-map-header">
+                  <div class="map-title-wrap">
+                    <span class="map-title">National Mine GIS Spatial Grid</span>
+                    <span class="badge badge-neutral">42 Operational Sites</span>
+                  </div>
+                  <div class="map-filter-tags">
+                    <button class="map-chip active" onclick="window.dashboardController.mapInstance.setFilter('ALL')">All Mines</button>
+                    <button class="map-chip" onclick="window.dashboardController.mapInstance.setFilter('HIGH_RISK')">High Risk (06)</button>
+                    <button class="map-chip" onclick="window.dashboardController.mapInstance.setFilter('ATTENTION')">Attention</button>
+                    <button class="map-chip" onclick="window.dashboardController.mapInstance.setFilter('COMPLIANT')">Compliant</button>
+                  </div>
+                </div>
+                <div id="dashboard-gis-map" class="dashboard-gis-container"></div>
+              </div>
+
+              <!-- AI Priority Panel -->
+              <div class="ai-priority-panel">
+                <div class="ai-panel-header">
+                  <div class="ai-header-title">
+                    <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    <span>AI Risk Diagnostics</span>
+                  </div>
+                  <span class="ai-badge">Live Anomalies</span>
+                </div>
+                <div class="ai-alerts-list" id="dashboard-ai-alerts-list"></div>
+              </div>
+            </div>
+
+            <!-- Secondary Grid: Risk Leaderboards & Compliance Breakdown -->
+            <div class="dashboard-grid-secondary">
+              <!-- Highest Risk Mines Leaderboard -->
+              <div class="risk-rankings-panel">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">
+                      <svg class="card-title-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                      <span>Highest Risk Mines</span>
+                    </h3>
+                    <div class="card-subtitle">Prioritized by multi-factor statutory risk index</div>
+                  </div>
+                  <button class="btn btn-outline btn-sm" onclick="window.app.navigate('mines')">View All 42 &rarr;</button>
+                </div>
+
+                <div class="table-container">
+                  <table class="data-table">
+                    <thead>
+                      <tr>
+                        <th>Rank</th>
+                        <th>Mine & Coalfield</th>
+                        <th>State</th>
+                        <th>AI Risk</th>
+                        <th>Compliance</th>
+                        <th>Issues</th>
+                        <th style="text-align: right;">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody id="risk-rankings-tbody"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <!-- Compliance Categorical Breakdown & 6-Month Trend -->
+              <div class="compliance-overview-panel">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">
+                      <svg class="card-title-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+                      <span>Compliance Analytics & 6-Month Trend</span>
+                    </h3>
+                    <div class="card-subtitle">Statutory compliance tracking vs benchmark</div>
+                  </div>
+                  <span class="badge badge-compliant">91.4% Target Met</span>
+                </div>
+
+                <!-- 5 Category Meters -->
+                <div class="compliance-category-meters" id="compliance-category-meters"></div>
+
+                <!-- Chart.js Trend Canvas -->
+                <div class="chart-wrapper-box">
+                  <canvas id="compliance-trend-chart"></canvas>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tertiary Grid: Live Streams -->
+            <div class="dashboard-grid-tertiary">
+              <!-- Live Audit Stream -->
+              <div class="stream-card">
+                <div class="card-header">
+                  <h3 class="card-title">Live Digital Governance Audit</h3>
+                  <button class="btn btn-outline btn-sm" onclick="window.app.navigate('audit')">View Ledger</button>
+                </div>
+                <div class="stream-list" id="stream-audit-list"></div>
+              </div>
+
+              <!-- Live Escalations Stream -->
+              <div class="stream-card">
+                <div class="card-header">
+                  <h3 class="card-title">SLA Escalation Queue</h3>
+                  <button class="btn btn-outline btn-sm" onclick="window.app.navigate('alerts')">Manage</button>
+                </div>
+                <div class="stream-list" id="stream-escalation-list"></div>
+              </div>
+
+              <!-- Field Inspection Telemetry -->
+              <div class="stream-card">
+                <div class="card-header">
+                  <h3 class="card-title">Field Inspection Stream</h3>
+                  <button class="btn btn-outline btn-sm" onclick="window.app.navigate('inspections')">Schedule</button>
+                </div>
+                <div style="font-size: 12px; color: var(--text-muted); display: flex; flex-direction: column; gap: 8px; margin-top: 10px;">
+                  <div style="background: var(--bg-surface-elevated); padding: 8px; border-radius: var(--radius-sm);">
+                    <strong>Raj Kumar (INS-RAJ-09)</strong> &bull; Completed safety survey at Jharia North (M-17).
+                  </div>
+                  <div style="background: var(--bg-surface-elevated); padding: 8px; border-radius: var(--radius-sm);">
+                    <strong>A. Patnaik (INS-PAT-02)</strong> &bull; Verified water mist cannons at Talcher (M-08).
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 2: MINE NETWORK DIRECTORY
+               ================================================================== -->
+          <section id="view-mines" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">National Mine Network Directory</h1>
+                <div class="page-subtitle">Comprehensive registry of all 42 monitored coal mining operations across India</div>
+              </div>
+              <div class="page-actions-group">
+                <div class="search-input-wrapper">
+                  <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  <input type="text" id="mines-search-input" class="form-input" placeholder="Search mine, district, state...">
+                </div>
+                <select id="mines-state-filter" class="form-select" style="width: 150px;"></select>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px;" id="mines-directory-grid"></div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 3: STATUTORY COMPLIANCE MATRIX
+               ================================================================== -->
+          <section id="view-compliance" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Statutory Compliance Management</h1>
+                <div class="page-subtitle">DGMS, Mines Act 1952, CMR 2017, and MoEFCC regulatory requirement matrix</div>
+              </div>
+              <div class="page-actions-group">
+                <div class="search-input-wrapper">
+                  <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  <input type="text" id="compliance-search-input" class="form-input" placeholder="Search requirements, acts...">
+                </div>
+              </div>
+            </div>
+
+            <!-- Tabs Header for Categories -->
+            <div class="tabs-header">
+              <button class="tab-btn comp-cat-tab active" onclick="window.complianceController.setCategoryFilter('ALL', this)">All Categories</button>
+              <button class="tab-btn comp-cat-tab" onclick="window.complianceController.setCategoryFilter('Safety', this)">Safety (DGMS / CMR)</button>
+              <button class="tab-btn comp-cat-tab" onclick="window.complianceController.setCategoryFilter('Environment', this)">Environment (MoEFCC)</button>
+              <button class="tab-btn comp-cat-tab" onclick="window.complianceController.setCategoryFilter('Labour', this)">Labour & Welfare (CLRA)</button>
+              <button class="tab-btn comp-cat-tab" onclick="window.complianceController.setCategoryFilter('Production', this)">Production Standard</button>
+              <button class="tab-btn comp-cat-tab" onclick="window.complianceController.setCategoryFilter('Contractor', this)">Contractor Safety</button>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Statutory ID</th>
+                    <th>Category</th>
+                    <th>Requirement Mandate</th>
+                    <th>Mine Site</th>
+                    <th>Responsible Officer</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th style="text-align: right;">Action</th>
+                  </tr>
+                </thead>
+                <tbody id="compliance-matrix-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 4: INSPECTION MANAGEMENT
+               ================================================================== -->
+          <section id="view-inspections" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Mine Inspection Management</h1>
+                <div class="page-subtitle">Statutory DGMS audits, field surveys, and geo-tagged observation logs</div>
+              </div>
+              <div class="page-actions-group">
+                <button class="btn btn-primary" onclick="window.inspectionsController.openMobileSimulator()">
+                  📱 Open Field Inspection Interface
+                </button>
+              </div>
+            </div>
+
+            <div class="kpi-grid" id="inspections-kpi-summary" style="grid-template-columns: repeat(3, 1fr); margin-bottom: 20px;"></div>
+
+            <div style="display: grid; grid-template-columns: 1fr 320px; gap: 18px;">
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>Inspection ID</th>
+                      <th>Mine</th>
+                      <th>Inspector</th>
+                      <th>Type</th>
+                      <th>Date</th>
+                      <th>Findings & Evidence</th>
+                      <th>Risk</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="inspections-tbody"></tbody>
+                </table>
+              </div>
+
+              <!-- Calendar Widget -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Inspection Schedule</h3>
+                  <span class="badge badge-purple">August 2026</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;" id="inspections-calendar-widget"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 5: CORRECTIVE ACTIONS (CAPA) WORKFLOW
+               ================================================================== -->
+          <section id="view-corrective" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Corrective & Preventive Actions (CAPA)</h1>
+                <div class="page-subtitle">7-Stage statutory violation lifecycle from detection to verification and sign-off</div>
+              </div>
+            </div>
+
+            <!-- Visual 7-Stage Pipeline Board -->
+            <div style="display: grid; grid-template-columns: repeat(7, 1fr); gap: 10px; margin-bottom: 24px;" id="capa-lifecycle-pipeline"></div>
+
+            <div class="card">
+              <div class="card-header">
+                <h3 class="card-title">Active Statutory Corrective Actions</h3>
+                <span class="badge badge-neutral">SLA Monitored</span>
+              </div>
+              <div class="table-container">
+                <table class="data-table">
+                  <thead>
+                    <tr>
+                      <th>CAPA ID</th>
+                      <th>Identified Hazard / Issue</th>
+                      <th>Mine Site</th>
+                      <th>Responsible Officer</th>
+                      <th>Priority</th>
+                      <th>SLA Deadline</th>
+                      <th>Status</th>
+                      <th style="text-align: right;">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="capa-table-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 6: CONTRACTORS GOVERNANCE
+               ================================================================== -->
+          <section id="view-contractors" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Contractor Safety & Compliance Governance</h1>
+                <div class="page-subtitle">Workforce safety scoring, statutory training certification, and expiring licenses</div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px;" id="contractors-cards-grid"></div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 7: FULL-SCREEN GIS INTELLIGENCE
+               ================================================================== -->
+          <section id="view-gis-intel" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">National Mine GIS Spatial Intelligence</h1>
+                <div class="page-subtitle">Interactive geographical command platform with multi-layer overlays</div>
+              </div>
+            </div>
+
+            <div class="gis-layout-wrapper">
+              <div class="gis-map-viewport">
+                <!-- GIS Controls Overlay -->
+                <div class="gis-controls-overlay">
+                  <div class="gis-layer-box">
+                    <span class="gis-layer-title">Layer Overlays</span>
+                    <label class="gis-layer-item"><input type="checkbox" checked> Active Pit Boundaries</label>
+                    <label class="gis-layer-item"><input type="checkbox" checked> High-Hazard Incident Heatmap</label>
+                    <label class="gis-layer-item"><input type="checkbox" checked> CAAQMS Air Stations</label>
+                    <label class="gis-layer-item"><input type="checkbox" checked> Haulage Routes</label>
+                  </div>
+                </div>
+                <div id="full-gis-viewport-map" style="width: 100%; height: 100%;"></div>
+              </div>
+
+              <!-- Selected Mine Inspector Sidebar -->
+              <div class="gis-sidebar-inspector">
+                <div class="inspector-header">
+                  <strong style="font-size: 13px; color: var(--text-main);">Spatial Inspector</strong>
+                  <span class="badge badge-purple">Live Telemetry</span>
+                </div>
+                <div class="inspector-body" id="gis-sidebar-inspector-content">
+                  <div style="font-size: 12px; color: var(--text-muted); text-align: center; margin-top: 40px;">
+                    Click any mine marker on the map to inspect live telemetry.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 8: AI GOVERNANCE INTELLIGENCE
+               ================================================================== -->
+          <section id="view-ai-insights" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">AI Governance Intelligence & Explainability (XAI)</h1>
+                <div class="page-subtitle">Transparent risk models, multi-dimensional risk vectors, and predictive anomalies</div>
+              </div>
+              <div class="page-actions-group">
+                <label style="font-size: 12px; color: var(--text-muted);">Select Mine:</label>
+                <select id="ai-mine-picker" class="form-select" style="width: 260px;"></select>
+              </div>
+            </div>
+
+            <!-- Top AI Split: Radar Vector + XAI Factor Waterfall -->
+            <div style="display: grid; grid-template-columns: 380px 1fr; gap: 18px; margin-bottom: 20px;">
+              <!-- Radar Chart Card -->
+              <div class="card" style="display: flex; flex-direction: column;">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title" id="ai-profile-mine-name">Mine M-17 Profile</h3>
+                    <div class="card-subtitle">5-Dimensional Risk Vector Breakdown</div>
+                  </div>
+                  <span id="ai-profile-risk-level" class="badge badge-critical">HIGH RISK</span>
+                </div>
+
+                <div style="text-align: center; margin: 10px 0;">
+                  <div style="font-size: 10px; text-transform: uppercase; color: var(--text-dim);">Composite AI Risk Score</div>
+                  <div id="ai-profile-score-val" style="font-size: 32px; font-weight: 900; font-family: var(--font-mono); color: var(--status-critical);">87 / 100</div>
+                </div>
+
+                <div style="flex: 1; min-height: 240px; position: relative;">
+                  <canvas id="ai-radar-chart"></canvas>
+                </div>
+              </div>
+
+              <!-- Explainable AI (XAI) Factor Waterfall Card -->
+              <div class="card" style="display: flex; flex-direction: column; justify-content: space-between;">
+                <div>
+                  <div class="card-header">
+                    <div>
+                      <h3 class="card-title">Explainable AI (XAI) Risk Decomposition</h3>
+                      <div class="card-subtitle">Transparent mathematical weights explaining why risk score is elevated</div>
+                    </div>
+                    <span class="badge badge-neutral">DGMS Calibrated Model</span>
+                  </div>
+
+                  <div style="display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px;" id="ai-xai-factors-waterfall"></div>
+                </div>
+
+                <div style="background: rgba(14, 165, 233, 0.1); border: 1px solid rgba(14, 165, 233, 0.3); border-radius: var(--radius-md); padding: 12px; font-size: 12px; color: var(--text-main);" id="ai-profile-recommendation"></div>
+              </div>
+            </div>
+
+            <!-- Bottom AI Split: Anomaly Detections & Predictive Horizon Alerts -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 18px;">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Live AI Anomaly Detection</h3>
+                  <span class="badge badge-purple">Telemetry Engine</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;" id="ai-anomalies-list-full"></div>
+              </div>
+
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Upcoming Risk Predictions (7-Day Horizon)</h3>
+                  <span class="badge badge-attention">Predictive SLA</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 10px;" id="ai-predictive-alerts-grid"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 9: ALERTS & ESCALATION CENTER
+               ================================================================== -->
+          <section id="view-alerts" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Alerts & Multi-Tier Escalation Center</h1>
+                <div class="page-subtitle">Automated SLA escalation hierarchy: Mine Safety Manager &rarr; Area General Manager &rarr; Corporate Authority</div>
+              </div>
+            </div>
+
+            <div id="alerts-escalation-list"></div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 10: REPORTS CENTER
+               ================================================================== -->
+          <section id="view-reports" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Executive Governance & Statutory Reports</h1>
+                <div class="page-subtitle">Digitally certified compliance audits, print preview, and PDF export</div>
+              </div>
+              <div class="page-actions-group">
+                <button class="btn btn-secondary" onclick="window.reportsController.printReport()">
+                  🖨️ Print Report
+                </button>
+                <button class="btn btn-primary" onclick="window.reportsController.exportPdf()">
+                  📥 Export Official PDF
+                </button>
+              </div>
+            </div>
+
+            <div id="report-preview-container"></div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 11: DIGITAL AUDIT TRAIL
+               ================================================================== -->
+          <section id="view-audit" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Tamper-Evident Digital Governance Audit Trail</h1>
+                <div class="page-subtitle">Cryptographically verified timestamped ledger of all regulatory transitions, submissions, and sign-offs</div>
+              </div>
+              <div class="page-actions-group">
+                <div class="search-input-wrapper">
+                  <svg class="search-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                  <input type="text" id="audit-search-input" class="form-input" placeholder="Search audit ledger by actor, hash, entity...">
+                </div>
+              </div>
+            </div>
+
+            <div class="table-container">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Audit ID</th>
+                    <th>Timestamp</th>
+                    <th>Actor & Role</th>
+                    <th>Action</th>
+                    <th>Entity</th>
+                    <th>State Transition</th>
+                    <th>Cryptographic SHA-256 Hash</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-trail-tbody"></tbody>
+              </table>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 12: DOCUMENT INTELLIGENCE / OCR
+               ================================================================== -->
+          <section id="view-ocr" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">Document Intelligence & OCR Extraction</h1>
+                <div class="page-subtitle">Automated text parsing and statutory entity extraction for field survey PDFs and contractor licenses</div>
+              </div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 320px 1fr; gap: 18px;">
+              <!-- Sample Document Selector -->
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Select Inspection Document</h3>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;" id="ocr-sample-docs-list"></div>
+                <div style="margin-top: 14px; padding: 14px; border: 1px dashed var(--border-medium); border-radius: var(--radius-md); text-align: center; font-size: 11px; color: var(--text-dim);">
+                  📥 Drag and drop any DGMS statutory report or contractor PDF
+                </div>
+              </div>
+
+              <!-- OCR Processing Viewer -->
+              <div class="card" style="position: relative;">
+                <div class="card-header">
+                  <div>
+                    <h3 class="card-title">Extracted Document Data</h3>
+                    <div class="card-subtitle" id="ocr-status-text">Document Processed & Structured Key-Value Pairs Extracted</div>
+                  </div>
+                  <span class="badge badge-compliant">OCR Model Active</span>
+                </div>
+
+                <div id="ocr-scan-overlay" style="display: none; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(5,8,17,0.7); z-index: 20; border-radius: var(--radius-lg); align-items: center; justify-content: center; text-align: center; padding-top: 140px;">
+                  <div class="ai-pulse-dot" style="margin: 0 auto 10px auto;"></div>
+                  <div style="font-family: var(--font-mono); color: var(--primary-light); font-size: 13px;">Analyzing document bounding boxes...</div>
+                </div>
+
+                <div id="ocr-extracted-results"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================================================================
+               VIEW 13: SETTINGS & SIMULATION
+               ================================================================== -->
+          <section id="view-settings" class="app-view-container" style="display: none;">
+            <div class="page-header-container">
+              <div class="page-title-group">
+                <h1 class="page-title">System Settings & Simulation Engine</h1>
+                <div class="page-subtitle">Configure demo parameters, regulatory alert thresholds, and simulation state</div>
+              </div>
+            </div>
+
+            <div style="max-width: 600px; display: flex; flex-direction: column; gap: 16px;">
+              <div class="card">
+                <div class="card-header">
+                  <h3 class="card-title">Statutory SLA Thresholds</h3>
+                </div>
+                <div class="form-group">
+                  <label class="form-label">Critical Hazard SLA Deadline (Hours)</label>
+                  <input type="number" class="form-input" value="48">
+                </div>
+                <div class="form-group">
+                  <label class="form-label">High-Risk Threshold Score (0-100)</label>
+                  <input type="number" class="form-input" value="75">
+                </div>
+                <button class="btn btn-primary btn-sm" onclick="window.app.showToast('Statutory thresholds saved.', 'success')">Save Configuration</button>
+              </div>
+
+              <div class="card" style="border-color: var(--status-critical-border);">
+                <div class="card-header">
+                  <h3 class="card-title" style="color: var(--status-critical);">Reset Demo Data</h3>
+                </div>
+                <p style="font-size: 12px; color: var(--text-muted); margin-bottom: 14px;">
+                  Reset all 42 mines, corrective actions, and risk scores back to initial default hackathon state.
+                </p>
+                <button class="btn btn-danger btn-sm" onclick="window.store.resetDemoData(); window.app.showToast('Demo data reset to initial benchmark.', 'info');">
+                  ⟲ Reset Demo State
+                </button>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </main>
+
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       MODALS & SLIDE-OUT DRAWERS
+       ========================================================================== -->
+
+  <!-- 1. Rugged Mobile Field Inspection Modal -->
+  <div class="modal-backdrop" id="mobile-inspection-modal">
+    <div class="modal-dialog mobile-simulator-frame">
+      <!-- Rugged Top Status Notch -->
+      <div class="mobile-notch-bar">
+        <div class="mobile-notch-brand">
+          <span>⛏️</span>
+          <span>MINEGOV FIELD TAB</span>
+        </div>
+        <div class="gps-live-badge">
+          <div class="gps-pulse"></div>
+          <span>GPS LOCKED</span>
+        </div>
+      </div>
+
+      <div class="mobile-app-body">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <h2 style="font-size: 16px; font-weight: 800; color: var(--text-main);">Log Field Observation</h2>
+          <button class="modal-close-btn" onclick="window.app.closeModal('mobile-inspection-modal')">✕</button>
+        </div>
+
+        <!-- Live Telemetry Box -->
+        <div class="inspection-telemetry-box">
+          <div class="telemetry-item">
+            <span class="telemetry-label">GPS Geo-Tag</span>
+            <span class="telemetry-val" id="mob-telemetry-gps">23.7485° N, 86.4184° E</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Timestamp</span>
+            <span class="telemetry-val" id="mob-telemetry-time">10:42 AM IST</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Inspector ID</span>
+            <span class="telemetry-val">Raj Kumar (INS-RAJ-09)</span>
+          </div>
+          <div class="telemetry-item">
+            <span class="telemetry-label">Device Status</span>
+            <span class="telemetry-val" style="color: var(--status-compliant);">Encrypted Sync</span>
+          </div>
+        </div>
+
+        <!-- Form Fields -->
+        <div class="form-group">
+          <label class="form-label">Mine Site Location</label>
+          <select id="mob-mine-select" class="form-select">
+            <option value="M-17">M-17 - Jharia North OpenCast & Deep Pit</option>
+            <option value="M-08">M-08 - Talcher Deep Seam Colliery</option>
+            <option value="M-24">M-24 - Korba West Mega Pit</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Statutory Category</label>
+          <select id="mob-category-select" class="form-select">
+            <option value="Safety & DGMS Statutory">Safety & DGMS Statutory (CMR 2017)</option>
+            <option value="Environment & Pollution">Environment & Pollution (MoEFCC)</option>
+            <option value="Contractor Labour Audit">Contractor Labour Audit</option>
+            <option value="Equipment & Mechanical">Equipment & Mechanical Integrity</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Severity Level</label>
+          <div class="severity-selector-grid">
+            <button class="severity-opt-btn sev-low" onclick="window.inspectionsController.setFieldSeverity('LOW', this)">LOW</button>
+            <button class="severity-opt-btn sev-med" onclick="window.inspectionsController.setFieldSeverity('MEDIUM', this)">MEDIUM</button>
+            <button class="severity-opt-btn sev-high" onclick="window.inspectionsController.setFieldSeverity('HIGH', this)">HIGH</button>
+            <button class="severity-opt-btn active sev-crit" onclick="window.inspectionsController.setFieldSeverity('CRITICAL', this)">CRITICAL</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Observation Details & Defect Note</label>
+          <textarea id="mob-observation-desc" class="form-textarea" placeholder="e.g. Haul road berm height deficit by 0.8m in curve 3B with luminaire lux below 15.">Haul road berm collapse in sector 3B with severe lack of dust water suppression. High risk of heavy dumper tipping hazard.</textarea>
+        </div>
+
+        <!-- Simulated Camera Viewfinder -->
+        <div class="form-group">
+          <label class="form-label">Geo-Tagged Evidence Camera</label>
+          <div class="camera-viewfinder-box" onclick="window.app.showToast('Camera shutter captured on-site photo with GPS EXIF tag.', 'info')">
+            <div class="camera-icon-wrap">📷</div>
+            <div style="font-size: 11px; color: var(--text-muted); font-weight: 600;">Tap to Capture Photo Evidence</div>
+            <div class="camera-hud-crosshairs"></div>
+            <div class="photo-geo-tag-overlay">📍 23.7485° N, 86.4184° E &bull; 10:42 AM</div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-lg" style="width: 100%; margin-top: 4px;" onclick="window.inspectionsController.submitFieldObservationFromUI()">
+          SUBMIT FIELD OBSERVATION &rarr;
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 2. Corrective Action Detail Modal -->
+  <div class="modal-backdrop" id="capa-detail-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 class="modal-title" id="capa-modal-title">Corrective Action Details</h3>
+        <button class="modal-close-btn" onclick="window.app.closeModal('capa-detail-modal')">✕</button>
+      </div>
+      <div class="modal-body" style="display: flex; flex-direction: column; gap: 14px;">
+        <div style="background: var(--bg-surface-elevated); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle);">
+          <div style="font-size: 11px; text-transform: uppercase; color: var(--text-dim);">Hazard Description</div>
+          <div style="font-size: 14px; font-weight: 700; color: var(--text-main); margin-top: 2px;" id="capa-modal-issue"></div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; font-size: 12px;">
+          <div>Mine: <strong id="capa-modal-mine"></strong></div>
+          <div>Responsible Officer: <strong id="capa-modal-officer"></strong></div>
+          <div>SLA Deadline: <strong style="color: var(--status-critical);" id="capa-modal-deadline"></strong></div>
+          <div>Lifecycle Stage: <strong style="color: var(--primary-light);" id="capa-modal-stage"></strong></div>
+        </div>
+
+        <div style="background: var(--bg-surface-elevated); padding: 10px; border-radius: var(--radius-sm); font-size: 11px;">
+          <span style="color: var(--text-dim); text-transform: uppercase;">Escalation Status:</span>
+          <div style="font-weight: 700; color: var(--status-critical); margin-top: 2px;" id="capa-modal-escalation"></div>
+        </div>
+
+        <div>
+          <h4 style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px;">Remediation Proof / Evidence Files</h4>
+          <div style="display: flex; flex-direction: column; gap: 6px;" id="capa-modal-evidence-list"></div>
+        </div>
+
+        <div>
+          <h4 style="font-size: 11px; text-transform: uppercase; color: var(--text-dim); margin-bottom: 6px;">Audit Trail & Event Log</h4>
+          <div style="display: flex; flex-direction: column; gap: 4px;" id="capa-modal-audit-timeline"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="window.app.closeModal('capa-detail-modal')">Close</button>
+        <button class="btn btn-warning" id="capa-btn-upload-evidence" onclick="window.correctiveController.simulateEvidenceUpload()">
+          📤 Upload Remediation Proof
+        </button>
+        <button class="btn btn-success" id="capa-btn-verify-close" onclick="window.correctiveController.verifyAndCloseIssue()">
+          ✅ Verify & Close Action
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. General Slide-Out Drawer Panel (Mine / Requirement / Contractor Deep Dive) -->
+  <aside class="drawer-panel" id="general-drawer-panel">
+    <div class="drawer-header">
+      <h3 style="font-size: 15px; font-weight: 700; color: var(--text-main);" id="drawer-panel-title">Details</h3>
+      <button class="modal-close-btn" onclick="window.app.closeDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="drawer-panel-body"></div>
+  </aside>
+
+  <!-- 4. MineGov AI Floating Conversational Assistant Drawer -->
+  <aside class="drawer-panel" id="ai-assistant-drawer">
+    <div class="drawer-header" style="background: linear-gradient(135deg, rgba(99, 102, 241, 0.15), rgba(14, 165, 233, 0.15));">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <span class="ai-pulse-dot"></span>
+        <h3 style="font-size: 15px; font-weight: 800; color: var(--text-main);">MineGov AI Assistant</h3>
+      </div>
+      <button class="modal-close-btn" onclick="window.assistant.toggleDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" style="display: flex; flex-direction: column; justify-content: space-between;">
+      <!-- Messages Box -->
+      <div style="flex: 1; overflow-y: auto; display: flex; flex-direction: column;" id="ai-assistant-messages">
+        <div style="background: var(--bg-surface-elevated); padding: 12px; border-radius: var(--radius-md); border: 1px solid var(--border-subtle); margin-bottom: 12px; font-size: 12px; color: var(--text-muted);">
+          👋 <strong>Welcome to MineGov AI.</strong> I analyze live telemetry, DGMS compliance matrix, contractor risk, and statutory violation data across all 42 mines.
+        </div>
+      </div>
+
+      <!-- Preset Inquiry Chips -->
+      <div style="margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px;">
+        <button class="map-chip" onclick="window.assistant.askPreset('Which mines have critical compliance issues?')">Critical Mines?</button>
+        <button class="map-chip" onclick="window.assistant.askPreset('Show overdue corrective actions')">Overdue CAPA?</button>
+        <button class="map-chip" onclick="window.assistant.askPreset('Which contractor has the highest risk?')">Highest Risk Contractor?</button>
+        <button class="map-chip" onclick="window.assistant.askPreset('Generate a summary of Mine M-17')">Summary of M-17</button>
+      </div>
+
+      <!-- Input Box -->
+      <div style="display: flex; gap: 8px;">
+        <input type="text" id="ai-assistant-input" class="form-input" placeholder="Ask anything about mines, compliance, risk..." style="flex: 1;">
+        <button class="btn btn-primary btn-sm" onclick="window.assistant.handleUserQuery(document.getElementById('ai-assistant-input').value); document.getElementById('ai-assistant-input').value = '';">
+          Send
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 5. Floating AI Trigger Button -->
+  <button class="btn-floating-ai" onclick="window.assistant.toggleDrawer()">
+    <span class="ai-pulse-dot"></span>
+    <span>MineGov AI</span>
+  </button>
+
+  <!-- 6. Guided Hackathon Demo Tour HUD Overlay -->
+  <div id="demo-tour-hud-container" style="display: none; position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%); z-index: var(--z-spotlight);">
+    <div id="demo-tour-hud"></div>
+  </div>
+
+  <!-- 7. Toast Notifications Container -->
+  <div id="toast-container"></div>
+
+  <!-- ==========================================================================
+       MODULAR SCRIPTS
+       ========================================================================== -->
+  <script src="js/data.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/dashboard.js"></script>
+  <script src="js/mines.js"></script>
+  <script src="js/compliance.js"></script>
+  <script src="js/inspections.js"></script>
+  <script src="js/corrective.js"></script>
+  <script src="js/contractors.js"></script>
+  <script src="js/ai.js"></script>
+  <script src="js/alerts.js"></script>
+  <script src="js/reports.js"></script>
+  <script src="js/audit.js"></script>
+  <script src="js/ocr.js"></script>
+  <script src="js/assistant.js"></script>
+  <script src="js/demo-tour.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
